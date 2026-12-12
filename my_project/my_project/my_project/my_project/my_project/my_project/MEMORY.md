@@ -1,0 +1,1 @@
+- Always add a comment above every function.
