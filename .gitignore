@@ -3,3 +3,6 @@
 __pycache__/
 *.py[cod]
 .ipynb_checkpoints/
+voice.wav
+assistant_sessions.sqlite3
+assistant_settings.json
