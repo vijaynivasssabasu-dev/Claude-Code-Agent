@@ -79,8 +79,12 @@ def speech_to_text(audio_path):
         return ""
     try:
         console.print("[cyan]Transcribing audio...[/]")
+        config = aai.TranscriptionConfig(
+            language_code=aai.LanguageCode.en,
+            language_detection=False
+        )
         transcriber = aai.Transcriber()
-        transcript = transcriber.transcribe(audio_path)
+        transcript = transcriber.transcribe(audio_path, config=config)
         if transcript.status == aai.TranscriptStatus.error:
             console.print(f"[bold red]Transcription error: {transcript.error}[/]")
             return ""
@@ -210,6 +214,7 @@ def system_prompt() -> SystemMessage:
     return SystemMessage(content=f"""
 You are a coding agent similar to Claude Code.
 You work inside this workspace: {WORKDIR}
+Respond in English. Only use another language if the user explicitly requests it.
 
 TOOLS:
 - read_file: Read files.
